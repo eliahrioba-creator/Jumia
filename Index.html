@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>Jumia Careers | apply & pay</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --jumia-orange: #f68b1e;
+      --jumia-dark: #282828;
+      --jumia-gray: #f5f5f5;
+      --jumia-border: #e0e0e0;
+      --jumia-text: #333;
+      --jumia-light-text: #666;
+      --jumia-white: #ffffff;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      background-color: #fafafa;
+      color: var(--jumia-text);
+      line-height: 1.5;
+    }
+
+    /* ----- HEADER / NAVBAR (Jumia style) ----- */
+    .header {
+      background-color: var(--jumia-white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .jumia-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--jumia-orange);
+      text-decoration: none;
+    }
+
+    .jumia-logo i {
+      margin-right: 4px;
+    }
+
+    .career-badge {
+      background-color: var(--jumia-orange);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.7rem;
+      border-radius: 50px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-left: 0.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--jumia-text);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--jumia-orange);
+    }
+
+    .nav-links .active {
+      color: var(--jumia-orange);
+      font-weight: 600;
+    }
+
+    .header-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--jumia-orange);
+      color: var(--jumia-orange);
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: var(--jumia-orange);
+      color: white;
+    }
+
+    .btn-solid {
+      background: var(--jumia-orange);
+      border: 1.5px solid var(--jumia-orange);
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-solid:hover {
+      background: #e07a0c;
+      border-color: #e07a0c;
+    }
+
+    /* ----- MAIN LAYOUT ----- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* hero / intro */
+    .career-hero {
+      background: linear-gradient(105deg, #ffffff 0%, #fff6ed 100%);
+      border-radius: var(--radius);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #ffe6d5;
+    }
+
+    .career-hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--jumia-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .career-hero p {
+      color: var(--jumia-light-text);
+      max-width: 700px;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .fee-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #fff1e6;
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      color: var(--jumia-dark);
+      border-left: 4px solid var(--jumia-orange);
+      font-size: 0.95rem;
+    }
+
+    .fee-notice i {
+      color: var(--jumia-orange);
+      font-size: 1.2rem;
+    }
+
+    /* job grid */
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--jumia-dark);
+    }
+
+    .section-title span {
+      color: var(--jumia-orange);
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: #fff1e6;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+    }
+
+    .job-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .job-card {
+      background: var(--jumia-white);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--jumia-border);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .job-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #ffd7b5;
+    }
+
+    .job-icon {
+      width: 48px;
+      height: 48px;
+      background: #fff1e6;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--jumia-orange);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .job-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--jumia-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      font-size: 0.85rem;
+      color: var(--jumia-light-text);
+      margin-bottom: 1rem;
+    }
+
+    .job-meta i {
+      color: var(--jumia-orange);
+      width: 16px;
+      margin-right: 4px;
+    }
+
+    .job-desc {
+      font-size: 0.92rem;
+      color: #555;
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+
+    .job-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--jumia-border);
+      padding-top: 1rem;
+      margin-top: auto;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .fee-tag {
+      background: #fef1e6;
+      color: #b85e00;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fee-tag i {
+      font-size: 0.9rem;
+    }
+
+    .btn-apply {
+      background: var(--jumia-orange);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-apply:hover {
+      background: #e07a0c;
+    }
+
+    .btn-apply:active {
+      transform: scale(0.97);
+    }
+
+    .btn-apply i {
+      font-size: 0.8rem;
+    }
+
+    /* ----- PAYMENT MODAL (overlay) ----- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease, visibility 0.2s;
+      padding: 1rem;
+    }
+
+    .modal-overlay.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .payment-modal {
+      background: white;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.show .payment-modal {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--jumia-dark);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #999;
+      cursor: pointer;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .close-modal:hover {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .job-summary {
+      background: #f9f9f9;
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--jumia-border);
+    }
+
+    .job-summary p {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .job-summary p:last-child {
+      margin-bottom: 0;
+      font-weight: 700;
+      color: var(--jumia-dark);
+      border-top: 1px dashed #ccc;
+      padding-top: 0.6rem;
+    }
+
+    .job-summary .fee-value {
+      color: var(--jumia-orange);
+      font-weight: 700;
+    }
+
+    .payment-methods {
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-methods label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--jumia-dark);
+      font-size: 0.95rem;
+    }
+
+    .method-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .method-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--jumia-border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .method-option:hover {
+      border-color: var(--jumia-orange);
+      background: #fffaf5;
+    }
+
+    .method-option input[type="radio"] {
+      accent-color: var(--jumia-orange);
+      width: 18px;
+      height: 18px;
+      margin-right: 4px;
+    }
+
+    .method-option i {
+      color: var(--jumia-orange);
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .method-option span {
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .pay-btn {
+      width: 100%;
+      background: var(--jumia-orange);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-bottom: 1rem;
+    }
+
+    .pay-btn:hover {
+      background: #e07a0c;
+    }
+
+    .pay-btn i {
+      font-size: 1rem;
+    }
+
+    .modal-footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .modal-footer i {
+      color: var(--jumia-orange);
+    }
+
+    /* success toast / message (simple) */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2e7d32;
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 1100;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .toast-message.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1rem;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .header-cta {
+        justify-content: center;
+      }
+
+      .career-hero {
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .career-hero h1 {
+        font-size: 1.7rem;
+      }
+
+      .fee-notice {
+        display: inline-flex;
+        justify-content: center;
+        width: auto;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .job-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .job-footer {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .fee-tag {
+        justify-content: center;
+      }
+
+      .btn-apply {
+        justify-content: center;
+        padding: 0.75rem 1.3rem;
+      }
+
+      .payment-modal {
+        padding: 1.25rem;
+      }
+
+      .toast-message {
+        white-space: normal;
+        text-align: center;
+        max-width: 90%;
+        padding: 0.8rem 1.2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 1.5rem 1rem;
+      }
+
+      .jumia-logo {
+        font-size: 1.5rem;
+      }
+
+      .career-hero h1 {
+        font-size: 1.45rem;
+      }
+
+      .job-title {
+        font-size: 1.15rem;
+      }
+
+      .method-option {
+        padding: 0.7rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* utility */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="navbar">
+      <div class="logo-area">
+        <a href="#" class="jumia-logo">
+          <i class="fas fa-shopping-bag"></i> Jumia
+        </a>
+        <span class="career-badge">Careers</span>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Jobs</a>
+        <a href="#">Companies</a>
+        <a href="#">About</a>
+        <a href="#">Support</a>
+      </div>
+      <div class="header-cta">
+        <button class="btn-outline"><i class="fas fa-user"></i> Sign in</button>
+        <button class="btn-solid"><i class="fas fa-briefcase"></i> Post a job</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- hero -->
+    <section class="career-hero">
+      <h1>Build your career with Jumia</h1>
+      <p>Explore exciting opportunities across Africa's leading e-commerce platform. Apply to join our team — a small application fee helps us verify serious candidates.</p>
+      <div class="fee-notice">
+        <i class="fas fa-lock"></i>
+        <span>Application fee: <strong>₦2,000</strong> (non‑refundable, paid before applying)</span>
+      </div>
+    </section>
+
+    <!-- jobs section -->
+    <div class="section-title">
+      <h2>Open positions</h2>
+      <span><i class="fas fa-briefcase"></i> 6 jobs</span>
+    </div>
+
+    <div class="job-grid" id="jobGrid">
+      <!-- job 1 -->
+      <div class="job-card" data-job="Logistics Coordinator" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-truck"></i></div>
+        <h3 class="job-title">Logistics Coordinator</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+          <span><i class="fas fa-clock"></i> Full-time</span>
+        </div>
+        <p class="job-desc">Coordinate deliveries and manage last-mile logistics for Jumia's growing network.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Logistics Coordinator', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- job 2 -->
+      <div class="job-card" data-job="Customer Success Specialist" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-headset"></i></div>
+        <h3 class="job-title">Customer Success Specialist</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria</span>
+          <span><i class="fas fa-clock"></i> Full-time</span>
+        </div>
+        <p class="job-desc">Support customers, resolve issues, and ensure a seamless shopping experience.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Customer Success Specialist', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- job 3 -->
+      <div class="job-card" data-job="Software Engineer (Frontend)" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-code"></i></div>
+        <h3 class="job-title">Software Engineer (Frontend)</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Remote</span>
+          <span><i class="fas fa-clock"></i> Full-time</span>
+        </div>
+        <p class="job-desc">Build beautiful, responsive interfaces for our e-commerce platform.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Software Engineer (Frontend)', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- job 4 -->
+      <div class="job-card" data-job="Marketing Intern" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-chart-line"></i></div>
+        <h3 class="job-title">Marketing Intern</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+          <span><i class="fas fa-clock"></i> Internship</span>
+        </div>
+        <p class="job-desc">Assist in campaign planning, social media, and market research.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Marketing Intern', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- job 5 -->
+      <div class="job-card" data-job="Data Analyst" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-database"></i></div>
+        <h3 class="job-title">Data Analyst</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</span>
+          <span><i class="fas fa-clock"></i> Full-time</span>
+        </div>
+        <p class="job-desc">Turn data into insights to drive business decisions across Jumia.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Data Analyst', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- job 6 -->
+      <div class="job-card" data-job="Warehouse Supervisor" data-fee="2000">
+        <div class="job-icon"><i class="fas fa-warehouse"></i></div>
+        <h3 class="job-title">Warehouse Supervisor</h3>
+        <div class="job-meta">
+          <span><i class="fas fa-map-marker-alt"></i> Accra, Ghana</span>
+          <span><i class="fas fa-clock"></i> Full-time</span>
+        </div>
+        <p class="job-desc">Oversee inventory, team performance, and safety in our warehouse.</p>
+        <div class="job-footer">
+          <div class="fee-tag"><i class="fas fa-tag"></i> ₦2,000 fee</div>
+          <button class="btn-apply" onclick="openPaymentModal('Warehouse Supervisor', 2000)">Apply now <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="payment-modal">
+      <div class="modal-header">
+        <h3>Complete payment</h3>
+        <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+      </div>
+
+      <div class="job-summary" id="jobSummary">
+        <!-- filled via JS -->
+        <p><span>Position</span> <span id="summaryJobTitle">—</span></p>
+        <p><span>Application fee</span> <span class="fee-value" id="summaryFee">₦0</span></p>
+      </div>
+
+      <div class="payment-methods">
+        <label>Select payment method</label>
+        <div class="method-options">
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="card" checked>
+            <i class="fas fa-credit-card"></i>
+            <span>Debit / Credit Card</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="bank">
+            <i class="fas fa-university"></i>
+            <span>Bank Transfer</span>
+          </label>
+          <label class="method-option">
+            <input type="radio" name="paymentMethod" value="ussd">
+            <i class="fas fa-mobile-alt"></i>
+            <span>USSD</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="pay-btn" id="payNowBtn" onclick="processPayment()">
+        <i class="fas fa-lock"></i> Pay & apply
+      </button>
+
+      <div class="modal-footer">
+        <i class="fas fa-shield-alt"></i> Secure payment · 256-bit SSL
+      </div>
+    </div>
+  </div>
+
+  <!-- toast message -->
+  <div class="toast-message" id="toastMsg">
+    <i class="fas fa-check-circle"></i> <span id="toastText">Payment successful! Application submitted.</span>
+  </div>
+
+  <script>
+    // ----- GLOBAL STATE -----
+    let currentJob = { title: '', fee: 0 };
+
+    // ----- DOM refs -----
+    const modal = document.getElementById('paymentModal');
+    const summaryJobTitle = document.getElementById('summaryJobTitle');
+    const summaryFee = document.getElementById('summaryFee');
+    const toastMsg = document.getElementById('toastMsg');
+    const toastText = document.getElementById('toastText');
+
+    // ----- FUNCTIONS -----
+    function openPaymentModal(jobTitle, feeAmount) {
+      currentJob.title = jobTitle;
+      currentJob.fee = feeAmount;
+
+      summaryJobTitle.textContent = jobTitle;
+      summaryFee.textContent = '₦' + feeAmount.toLocaleString();
+
+      // Show modal
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden'; // prevent background scroll
+    }
+
+    function closePaymentModal() {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // Close on overlay click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePaymentModal();
+    });
+
+    // Close with ESC key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('show')) {
+        closePaymentModal();
+      }
+    });
+
+    // Payment simulation
+    function processPayment() {
+      // 1. simulate payment processing (no real charge)
+      const payBtn = document.getElementById('payNowBtn');
+      const originalText = payBtn.innerHTML;
+      payBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      payBtn.disabled = true;
+
+      // Simulate network delay
+      setTimeout(() => {
+        // reset button
+        payBtn.innerHTML = originalText;
+        payBtn.disabled = false;
+
+        // close modal
+        closePaymentModal();
+
+        // show success toast
+        showToast(`Payment successful! You applied for ${currentJob.title}.`);
+
+        // optionally reset currentJob
+        currentJob = { title: '', fee: 0 };
+      }, 1200);
+    }
+
+    // toast helper
+    function showToast(message) {
+      toastText.textContent = message;
+      toastMsg.classList.add('show');
+
+      // auto-hide after 3.5 seconds
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toastMsg.classList.remove('show');
+      }, 3500);
+    }
+
+    // (optional) clean up on page unload – not needed
+    // expose functions globally for onclick
+    window.openPaymentModal = openPaymentModal;
+    window.closePaymentModal = closePaymentModal;
+    window.processPayment = processPayment;
+
+    // also handle if user clicks "Apply" via event delegation (safety)
+    // but we already use inline onclick, so fine.
+  </script>
+</body>
+</html>
